@@ -32,7 +32,7 @@ h1{font-size:118px;font-weight:900;line-height:.84;letter-spacing:-4px;margin-to
 .card{display:none}
 .long{display:grid;grid-template-rows:0fr;background:#fff;transition:grid-template-rows .55s cubic-bezier(.22,.8,.3,1)}
 .long.open{grid-template-rows:1fr}
-.longin{overflow:hidden;min-height:0;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .45s ease,transform .55s cubic-bezier(.22,.8,.3,1),visibility 0s .55s}
+.longin{position:relative;overflow:hidden;min-height:0;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .45s ease,transform .55s cubic-bezier(.22,.8,.3,1),visibility 0s .55s}
 .long.open .longin{visibility:visible;opacity:1;transform:none;transition:opacity .5s ease .1s,transform .55s cubic-bezier(.22,.8,.3,1),visibility 0s}
 .longpad{padding:40px 0}
 @media (prefers-reduced-motion:reduce){.long,.longin,.long.open .longin{transition:none}}
@@ -224,7 +224,7 @@ button.submit:disabled,.dsend:disabled{opacity:.6}
 .dform{display:grid;gap:10px;margin-top:16px}
 .dfold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,.8,.3,1)}
 .don.open .dfold{grid-template-rows:1fr}
-.dfin{overflow:hidden;min-height:0;visibility:hidden;opacity:0;transition:opacity .3s ease,visibility 0s .45s}
+.dfin{position:relative;overflow:hidden;min-height:0;visibility:hidden;opacity:0;transition:opacity .3s ease,visibility 0s .45s}
 .don.open .dfin{visibility:visible;opacity:1;transition:opacity .45s ease .08s,visibility 0s}
 .dsend{border:1.5px solid #fff;background:transparent;color:#fff;font-family:inherit;font-weight:800;font-size:16px;padding:13px;border-radius:2px;cursor:pointer}
 .dform .done b{font-size:22px}
