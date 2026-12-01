@@ -180,6 +180,18 @@ button.submit:disabled,.dsend:disabled{opacity:.6}
 .chip:focus-visible,.ok:focus-visible,.dhead:focus-visible{outline:2px solid #e60000;outline-offset:2px}
 .motto{background:#fff;color:#0c0c0c;font-weight:900;font-size:33px;line-height:1.08;letter-spacing:-1px;padding:38px 0;border-bottom:2px solid #0c0c0c}
 .foot .w{flex-direction:column;gap:26px}
+@media (max-width:899px){
+:root{--fs:min(170px,17.2svh,37vw)}
+.red.top{display:flex;flex-direction:column;min-height:calc(100vh - var(--tk,36px) - var(--dk,65px));min-height:calc(100svh - var(--tk,36px) - var(--dk,65px))}
+.red.top>.nav{width:100%;flex:none}
+.red.top>.hero{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(0px,1.6svh,44px);padding-bottom:clamp(10px,3.2svh,40px)}
+.lead{font-size:clamp(15px,2.9svh,26px);margin-top:clamp(10px,3.2svh,34px)}
+.act{margin-top:clamp(12px,3.8svh,40px)}
+.cta{padding:clamp(11px,2.4svh,20px) 30px;font-size:clamp(16px,2.6svh,21px)}
+.more{font-size:clamp(15px,2.5svh,20px)}
+.live{font-size:clamp(12px,2svh,17px)}
+.hmap{width:min(150px,15.5svh,32vw)}
+}
 .don{border-top:1px solid #3a3d40;padding-top:24px}
 .dhead{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800}
 .dmore{font-style:normal;font-weight:700;font-size:14px;border-bottom:1.5px solid #fff;margin-right:8px}
@@ -308,6 +320,9 @@ if(!ENDPOINT){fin();return}
 fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(fin,fail)})}
 document.querySelectorAll('form.jf').forEach(function(f){wire(f,'join')});
 document.querySelectorAll('form.dform').forEach(function(f){wire(f,'donor')});
+var fit=function(){var t=document.querySelector('.ticker'),k=document.querySelector('.dock'),r=document.documentElement.style;
+if(t)r.setProperty('--tk',t.getBoundingClientRect().height+'px');if(k)r.setProperty('--dk',k.getBoundingClientRect().height+'px')};
+fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 var dh=document.querySelector('.dhead');
 if(dh){var tg=function(){var o=dh.parentNode.classList.toggle('open');dh.setAttribute('aria-expanded',o?'true':'false')};
 dh.addEventListener('click',tg);dh.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})}
