@@ -181,6 +181,7 @@ input.in:focus,textarea.in:focus{box-shadow:0 0 0 2px #1b1d1f,0 0 0 4px #fff}
 .card input.in:focus,.card textarea.in:focus{box-shadow:0 0 0 2px #1b1d1f}
 .in.bad,.card .in.bad{box-shadow:0 0 0 3px #ff2b2b}
 .row2{display:grid;grid-template-columns:1fr 84px;gap:10px}
+.tsbox{position:fixed;bottom:76px;left:12px;z-index:60}
 .hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 button.submit{border:0;width:100%;display:block;font-family:inherit;cursor:pointer}
 button.submit:disabled,.dsend:disabled{opacity:.6}
@@ -325,9 +326,19 @@ button.submit:disabled,.dsend:disabled{opacity:.6}
 <div class="done"><b>תודה, נרשמת.</b><span>ניצור איתך קשר בקרוב.</span></div>
 </form></div></div>
 <div class="foot"><div class="w"><a class="wa"><svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>קבוצת וואטסאפ</a><div class="don" id="donate"><a class="dhead" role="button" tabindex="0" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="1.5"/><path d="M8.6 11H15.4" stroke="#1b1d1f" stroke-width="3" stroke-linecap="butt"/><circle cx="12" cy="6.3" r="3.9" fill="#ff2b2b" stroke="none"/><path d="M12 19.7C9.6 18.1 8.6 17.1 8.6 15.8A1.8 1.8 0 0 1 12 15A1.8 1.8 0 0 1 15.4 15.8C15.4 17.1 14.4 18.1 12 19.7Z" fill="#fff" stroke="none"/></svg>תרומה למאבק<i class="dmore">פרטים</i></a><p class="dnote"><b>כרגע אנחנו לא גובים תרומות.</b> השאירו שם וטלפון, וכשנצטרך ניצור איתכם קשר.</p><p class="dlong">אנחנו עדיין לא עמותה פעילה, ולכן אין לנו כרגע אפשרות לקבל כסף. אחרי האירוע הראשון נזדקק לתרומות, בין השאר להגברה ולאנשי מקצוע. מי שישאיר כאן שם וטלפון, נפנה אליו כשזה יהיה רלוונטי.</p><form class="dform" novalidate><input class="in" name="name" placeholder="שם מלא" autocomplete="name" aria-label="שם מלא"><input class="in" name="phone" type="tel" inputmode="tel" placeholder="טלפון" autocomplete="tel" aria-label="טלפון"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="dsend" type="submit">עדכנו אותי</button><div class="err" role="alert"></div><div class="done"><b>תודה, רשמנו.</b><span>נפנה אליך כשנתחיל לקבל תרומות.</span></div></form></div></div></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 (function(){
-var ENDPOINT='';/* storage address; empty = preview, nothing is saved */
+var ENDPOINT='https://makat-mena-form.tomer-shaked.workers.dev/submit',SITEKEY='0x4AAAAAAGbAkg-ky2upoRZx';
+var tsBox=null,tsId=null,tsCb=null;
+function tsDone(t){var c=tsCb;tsCb=null;if(c)c(t||'')}
+/* invisible robot check: asks Cloudflare for a one-time pass, then calls cb(pass) */
+function robot(cb){if(!window.turnstile){cb('');return}
+tsCb=cb;setTimeout(function(){if(tsCb===cb)tsDone('')},20000);
+try{if(tsId===null){tsBox=document.createElement('div');tsBox.className='tsbox';document.body.appendChild(tsBox);
+tsId=turnstile.render(tsBox,{sitekey:SITEKEY,execution:'execute',appearance:'interaction-only',callback:tsDone,'error-callback':function(){tsDone('')},'timeout-callback':function(){tsDone('')}})}
+else turnstile.reset(tsId);
+turnstile.execute(tsBox)}catch(e){tsDone('')}}
 document.querySelectorAll('.chips').forEach(function(row){
 var tip=row.querySelector('.tip'),txt=tip.querySelector('span'),arr=tip.querySelector('b'),ok=tip.querySelector('.ok');
 function show(c){txt.innerHTML='<strong>'+c.dataset.name+':</strong> '+c.dataset.tip;
@@ -357,9 +368,9 @@ if(g('area').length<2)return bad('area','נא למלא אזור מגורים');
 var on=f.querySelector('.chip.on');d.age=g('age');d.area=g('area');d.role=on?on.dataset.name:'';d.note=g('note')}
 var btn=f.querySelector('button');btn.disabled=true;
 var fin=function(){f.classList.add('sent')};
-var fail=function(){btn.disabled=false;err.textContent='השליחה לא הצליחה. נסו שוב בעוד רגע.';err.classList.add('on')};
-if(!ENDPOINT){fin();return}
-fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(fin,fail)})}
+var fail=function(why){btn.disabled=false;err.textContent=why==='robot'?'לא הצלחנו לאמת את השליחה. רעננו את הדף ונסו שוב.':'השליחה לא הצליחה. נסו שוב בעוד רגע.';err.classList.add('on')};
+robot(function(tok){d.token=tok;
+fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)fin();else fail(j&&j.error)}).catch(function(){fail()})})})}
 document.querySelectorAll('form.jf').forEach(function(f){wire(f,'join')});
 document.querySelectorAll('form.dform').forEach(function(f){wire(f,'donor')});
 var fit=function(){var t=document.querySelector('.ticker'),k=document.querySelector('.dock'),r=document.documentElement.style;
