@@ -30,8 +30,12 @@ h1{font-size:118px;font-weight:900;line-height:.84;letter-spacing:-4px;margin-to
 .cta{background:#fff;color:#1b1d1f;border-radius:60px;padding:16px 30px;font-weight:800;font-size:17px}
 .more{color:#fff;font-weight:700;border-bottom:2px solid #fff}
 .card{display:none}
-.long{display:none;background:#fff;padding:40px 0}
-.long.open{display:block}
+.long{display:grid;grid-template-rows:0fr;background:#fff;transition:grid-template-rows .55s cubic-bezier(.22,.8,.3,1)}
+.long.open{grid-template-rows:1fr}
+.longin{overflow:hidden;min-height:0;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .45s ease,transform .55s cubic-bezier(.22,.8,.3,1),visibility 0s .55s}
+.long.open .longin{visibility:visible;opacity:1;transform:none;transition:opacity .5s ease .1s,transform .55s cubic-bezier(.22,.8,.3,1),visibility 0s}
+.longpad{padding:40px 0}
+@media (prefers-reduced-motion:reduce){.long,.longin,.long.open .longin{transition:none}}
 .long p{font-size:18px;line-height:1.7;margin:0 auto 18px;max-width:680px}
 .facts{background:#0c0c0c;color:#fff;padding:8px 0 34px}
 .fact{padding:30px 0;border-bottom:1px solid #2c2c2c}
@@ -101,7 +105,7 @@ h1{font-size:clamp(170px,16.5vw,250px);letter-spacing:-9px;margin-top:22px}
 .card .in{background:#f1f1f1}
 .card .info{background:#fff;color:#1b1d1f;border-color:#1b1d1f}
 .card .chip{border-color:#1b1d1f}.card .chip.on{background:#1b1d1f;color:#fff}
-.long{padding:70px 0}.long p{font-size:20px}
+.longpad{padding:70px 0}.long p{font-size:20px}
 .facts{padding:0}
 .facts .w{display:grid;grid-template-columns:1fr 1fr 1.15fr}
 .fact{padding:64px 40px;border-bottom:0;border-left:1px solid #2c2c2c}
@@ -302,7 +306,7 @@ button.submit:disabled,.dsend:disabled{opacity:.6}
 <div class="done"><b>תודה רבה</b><span>על הצטרפותך לתנועת מכת מנע.</span></div>
 </form></div>
 </div></div>
-<div class="long" id="long"><div class="w"><p>אנחנו במכת מנע מבינים שהפרוטקשן והירי המשתולל בצפון ובדרום אינם רק עניין פלילי, זהו איום ישיר על ביטחון המדינה, על הריבונות ועל עצם קיומנו כאן.</p>
+<div class="long" id="long"><div class="longin"><div class="longpad"><div class="w"><p>אנחנו במכת מנע מבינים שהפרוטקשן והירי המשתולל בצפון ובדרום אינם רק עניין פלילי, זהו איום ישיר על ביטחון המדינה, על הריבונות ועל עצם קיומנו כאן.</p>
 <p>אנחנו עומדים בנקודה מכרעת: המעבר מ"דעווה", מלחמה שקטה וחדירה למוסדות הכוח והשלטון.<br>לג'יהאד אלים עלול לקרות בזמן הקרוב.</p>
 <p>הערכות מדברות על מאות אלפי כלי נשק !</p>
 <p>לא אלמן ישראל!<br>אנחנו יוצאים למאבק לאומי גדול, ברחובות, ברשתות ובתקשורת, ונעמוד כחומה בצורה עבור עם ישראל ואחינו בצפון ובדרום.</p>
@@ -314,7 +318,7 @@ button.submit:disabled,.dsend:disabled{opacity:.6}
 <p>רבים שומעים את הדברים אבל מרגישים שאין טעם לצאת למאבק, כאילו "ככה זה וככה זה יישאר". אבל זו טעות !</p>
 <p>הגרעין הקשה שמוביל את המהלך הזה מגיע מההתיישבות בשומרון, אנשים שכבר הוכיחו שהם יודעים להוביל מאבקים ולייצר שינויים אמיתיים בשטח, ומתחבר לגרעין חזק ונחוש מהצפון והדרום . מתוך הציווי של "לא תעמוד על דם רעך" ומתוך אהבת ישראל אמיתית, אנחנו מתאחדים עם האחים היקרים שלנו בצפון  ובדרום  יחד כדי להוביל את השינוי.</p>
 <p>עשינו זאת ברחבי יהודה ושומרון, נדע לעשות זאת גם פה !<br>מתוך עוצמה ולא מתוך חולשה !<br>מתוך עקשנות , התמדה , ובעיקר אהבת ישראל .</p>
-<p>אנחנו צריכים אותכם איתנו יחד כאשר אנחנו מאוחדים אין אתגר אשר יעמוד בפנינו הצטרפו אלינו .....</p></div></div>
+<p>אנחנו צריכים אותכם איתנו יחד כאשר אנחנו מאוחדים אין אתגר אשר יעמוד בפנינו הצטרפו אלינו .....</p></div></div></div></div>
 <div class="motto"><div class="w"><p class="st">על פי הערכות המצב שלנו, מאות אלפי כלי הנשק והאנשים שעומדים מאחוריהם שגובים את הפרוטקשן עלולים בן רגע להפוך מפלילי לביטחוני, וזו סכנה קיומית.</p><p class="st">יוצאים לפעולה שתרעיד את מערכות המדינה, תכריח אותן לפעול ותעביר מסר חד לצד השני: עם ישראל חזק, ולא כדאי לנסות אותו.</p><div class="mt">הרתעה זו לא קללה,<br>וריבונות זו לא מילת גנאי.</div></div></div>
 <div class="facts"><div class="w">
 <div class="fact"><div class="num">24<small>שעות</small></div><p>לינץ' בכמה חיילי צה"ל שהיו בחופשה בביתם. המשטרה דאגה לסגור את האירוע <b>בפחות מ-24 שעות.</b></p></div>
