@@ -181,7 +181,8 @@ input.in:focus,textarea.in:focus{box-shadow:0 0 0 2px #1b1d1f,0 0 0 4px #fff}
 .card input.in:focus,.card textarea.in:focus{box-shadow:0 0 0 2px #1b1d1f}
 .in.bad,.card .in.bad{box-shadow:0 0 0 3px #ff2b2b}
 .row2{display:grid;grid-template-columns:1fr 84px;gap:10px}
-.tsbox{position:fixed;bottom:76px;left:12px;z-index:60}
+.tsbox:empty{display:none}
+.form.sent>.tsbox,.dform.sent>.tsbox{display:none}
 .hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
 button.submit{border:0;width:100%;display:block;font-family:inherit;cursor:pointer}
 button.submit:disabled,.dsend:disabled{opacity:.6}
@@ -330,15 +331,16 @@ button.submit:disabled,.dsend:disabled{opacity:.6}
 <script>
 (function(){
 var ENDPOINT='https://makat-mena-form.tomer-shaked.workers.dev/submit',SITEKEY='0x4AAAAAAGbAkg-ky2upoRZx';
-var tsBox=null,tsId=null,tsCb=null;
+var tsCb=null;
 function tsDone(t){var c=tsCb;tsCb=null;if(c)c(t||'')}
-/* invisible robot check: asks Cloudflare for a one-time pass, then calls cb(pass) */
-function robot(cb){if(!window.turnstile){cb('');return}
-tsCb=cb;setTimeout(function(){if(tsCb===cb)tsDone('')},20000);
-try{if(tsId===null){tsBox=document.createElement('div');tsBox.className='tsbox';document.body.appendChild(tsBox);
-tsId=turnstile.render(tsBox,{sitekey:SITEKEY,execution:'execute',appearance:'interaction-only',callback:tsDone,'error-callback':function(){tsDone('')},'timeout-callback':function(){tsDone('')}})}
-else turnstile.reset(tsId);
-turnstile.execute(tsBox)}catch(e){tsDone('')}}
+/* robot check: unseen for normal visitors; a suspicious visitor gets a small checkbox above the button */
+function robot(f,cb){if(!window.turnstile){cb('');return}
+tsCb=cb;setTimeout(function(){if(tsCb===cb)tsDone('')},60000);
+try{var box=f.querySelector('.tsbox');
+if(!box){box=document.createElement('div');box.className='tsbox';var btn=f.querySelector('button');btn.parentNode.insertBefore(box,btn);
+f._ts=turnstile.render(box,{sitekey:SITEKEY,execution:'execute',appearance:'interaction-only',language:'he',callback:tsDone,'error-callback':function(){tsDone('');return true},'timeout-callback':function(){tsDone('')}})}
+else turnstile.reset(f._ts);
+turnstile.execute(box)}catch(e){tsDone('')}}
 document.querySelectorAll('.chips').forEach(function(row){
 var tip=row.querySelector('.tip'),txt=tip.querySelector('span'),arr=tip.querySelector('b'),ok=tip.querySelector('.ok');
 function show(c){txt.innerHTML='<strong>'+c.dataset.name+':</strong> '+c.dataset.tip;
@@ -369,7 +371,7 @@ var on=f.querySelector('.chip.on');d.age=g('age');d.area=g('area');d.role=on?on.
 var btn=f.querySelector('button');btn.disabled=true;
 var fin=function(){f.classList.add('sent')};
 var fail=function(why){btn.disabled=false;err.textContent=why==='robot'?'לא הצלחנו לאמת את השליחה. רעננו את הדף ונסו שוב.':'השליחה לא הצליחה. נסו שוב בעוד רגע.';err.classList.add('on')};
-robot(function(tok){d.token=tok;
+robot(f,function(tok){d.token=tok;
 fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)fin();else fail(j&&j.error)}).catch(function(){fail()})})})}
 document.querySelectorAll('form.jf').forEach(function(f){wire(f,'join')});
 document.querySelectorAll('form.dform').forEach(function(f){wire(f,'donor')});
